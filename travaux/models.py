@@ -1,5 +1,6 @@
 import secrets
 import uuid
+from django.core.validators import MaxValueValidator, MinValueValidator
 
 from django.conf import settings
 from django.db import models
@@ -31,6 +32,9 @@ class TP(models.Model):
     code = models.CharField(max_length=8, unique=True, editable=False, blank=True)
     date_limite = models.DateTimeField(null=True, blank=True)
     nb_tentatives_max = models.PositiveSmallIntegerField(default=3)
+    duree_minutes = models.PositiveSmallIntegerField(
+        default=60, validators=[MinValueValidator(5), MaxValueValidator(240)]
+    )
     actif = models.BooleanField(default=True)
     date_creation = models.DateTimeField(auto_now_add=True)
 
@@ -61,6 +65,7 @@ class Participation(models.Model):
     note = models.DecimalField(max_digits=4, decimal_places=2, null=True, blank=True)
     commentaire_professeur = models.TextField(blank=True)
     date_inscription = models.DateTimeField(auto_now_add=True)
+    debut_epreuve = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         constraints = [
